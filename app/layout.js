@@ -17,7 +17,11 @@ export default function RootLayout({ children }) {
             const navigation = performance.getEntriesByType("navigation")[0];
             if (navigation?.type === "reload") {
               history.scrollRestoration = "manual";
-              window.addEventListener("pageshow", () => window.scrollTo(0, 0), { once: true });
+              if (window.location.pathname !== "/") {
+                window.location.replace("/");
+              } else {
+                window.addEventListener("pageshow", () => window.scrollTo(0, 0), { once: true });
+              }
             }
           })();`}
         </Script>
