@@ -76,7 +76,6 @@ export default function AboutPage() {
             <section className="min-h-[90vh] flex items-center py-16 sm:py-20 lg:py-24">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                         className="bg-[#0A3040] rounded-3xl shadow-[0_0_40px_rgba(0,0,0,0.18)] border border-[#17485B] overflow-hidden"
@@ -85,7 +84,6 @@ export default function AboutPage() {
                             {/* Left Content */}
                             <div className="p-8 sm:p-10 lg:p-12">
                                 <motion.div
-                                    initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.2 }}
                                 >
@@ -229,7 +227,6 @@ export default function AboutPage() {
             <section className="py-20 sm:py-24 lg:py-28 bg-[#0A3040]">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         className="text-center mb-12 sm:mb-16"
@@ -246,7 +243,6 @@ export default function AboutPage() {
                         {skillCategories.map((category, idx) => (
                             <motion.div
                                 key={idx}
-                                initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
@@ -279,7 +275,6 @@ export default function AboutPage() {
             <section className="py-20 sm:py-24 lg:py-28 bg-[#052333]">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         className="text-center mb-12 sm:mb-16"
@@ -296,7 +291,6 @@ export default function AboutPage() {
                         {EDUCATION.map((item, idx) => (
                             <motion.div
                                 key={item.id}
-                                initial={{ opacity: 0, y: 40 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
@@ -325,7 +319,6 @@ export default function AboutPage() {
             <section className="py-20 sm:py-24 lg:py-28 bg-[#0A3040]">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         className="text-center mb-12 sm:mb-16"
@@ -342,7 +335,6 @@ export default function AboutPage() {
                         {experiences.map((exp, idx) => (
                             <motion.div
                                 key={idx}
-                                initial={{ opacity: 0, x: -20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}

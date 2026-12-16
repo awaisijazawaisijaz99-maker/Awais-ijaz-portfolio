@@ -11,8 +11,8 @@ const projects = [
   {
     title: "Tesla Landing Page",
     category: "E-Commerce",
-    // public/projects/tesla.png
-    image: "tesla-2.png",
+    // Optimized full-page preview
+    image: "tesla-2.webp",
     live: "https://tesla-chi-one.vercel.app/",
     repo: "https://github.com/awaisijazawaisijaz99-maker/Tesla",
     tech: ["HTML5", "CSS3", "JavaScript"],
@@ -30,8 +30,8 @@ const projects = [
   {
     title: "Upwork Clone",
     category: "Marketplace",
-    // public/projects/upwork.png
-    image: "upwork.png",
+    // Optimized full-page preview
+    image: "upwork.webp",
     live: "https://upwork-two-gold.vercel.app/",
     repo: "https://github.com/awaisijazawaisijaz99-maker/Upwork",
     tech: ["HTML5", "CSS3", "JavaScript"],
@@ -49,8 +49,8 @@ const projects = [
   {
     title: "General Hospital",
     category: "Healthcare",
-    // public/projects/general-hospital.png
-    image: "genral.png",
+    // Optimized full-page preview
+    image: "genral.webp",
     live: "https://general-hospital-excellence-in-heal-eta.vercel.app/",
     repo: "https://github.com/awaisijazawaisijaz99-maker/General-Hospital-Excellence-in-Healthcare",
     tech: ["HTML5", "CSS3", "JavaScript"],
@@ -68,8 +68,8 @@ const projects = [
   {
     title: "Oreo Hospital Dashboard",
     category: "Healthcare",
-    // public/projects/oreo-hospital.png
-    image: "oreo.png",
+    // Optimized full-page preview
+    image: "oreo.webp",
     live: "https://oreo-hospital-all-departments-nine.vercel.app/",
     repo: "https://github.com/awaisijazawaisijaz99-maker/Oreo-Hospital-All-Departments",
     tech: ["HTML5", "CSS3", "Bootstrap", "JavaScript"],

@@ -1,10 +1,12 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { name: "Home", href: "/", active: true },
+  { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
@@ -12,6 +14,20 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const [activePath, setActivePath] = useState(pathname || "/");
+
+  useEffect(() => {
+    setActivePath(window.location.pathname);
+  }, [pathname]);
+
+  useLayoutEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 80);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -21,7 +37,7 @@ export default function Navbar() {
         {/* Logo */}
         <div className="nav-logo">
           <h1>
-            Port<span style={{ color: "#13BDF2" }}>folio</span>
+            Awais<span style={{ color: "#13BDF2" }}>Ijaz</span>
           </h1>
         </div>
 
@@ -30,16 +46,32 @@ export default function Navbar() {
           id="main-navigation"
           className={`nav-links ${menuOpen ? "open" : ""}`}
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`nav-link ${link.active ? "active" : ""}`}
-              onClick={closeMenu}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const currentPath = activePath.replace(/\/+$/, "") || "/";
+            const linkPath = link.href.replace(/\/+$/, "") || "/";
+            const isActive = currentPath === linkPath;
+
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`nav-link ${isActive ? "active" : ""}`}
+                aria-current={isActive ? "page" : undefined}
+                style={isActive ? {
+                  color: "#13BDF2",
+                  textShadow: "0 0 12px rgba(19, 189, 242, 0.7)",
+                  background: "rgba(19, 189, 242, 0.07)",
+                  boxShadow: "0 0 16px rgba(19, 189, 242, 0.18)",
+                } : undefined}
+                onClick={() => {
+                  setActivePath(link.href);
+                  closeMenu();
+                }}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
 
           {/* Mobile CV Button */}
           <a
@@ -51,6 +83,9 @@ export default function Navbar() {
             Download CV
 
             <svg
+              className="download-icon"
+              width="15"
+              height="15"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -74,15 +109,17 @@ export default function Navbar() {
           </div>
 
           {/* Desktop CV Button */}
-          {/* Desktop CV Button */}
           <a
             href="/Awais-ijaz-ca.pdf"
             download="Awais-ijaz-ca.pdf"
-            className="download-btn desktop-cv"
+            className={`download-btn desktop-cv ${scrolled ? "scrolled" : ""}`}
           >
             Download CV
 
             <svg
+              className="download-icon"
+              width="15"
+              height="15"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -161,17 +198,49 @@ export default function Navbar() {
         }
 
         .nav-link {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          min-height: 40px;
+          padding: 0 0.25rem;
+          border-radius: 6px;
           cursor: pointer;
           color: #cbd5e1;
           text-decoration: none;
           font-size: 0.95rem;
           font-weight: 500;
-          transition: color 0.2s;
+          transform-origin: center;
+          transition: color 0.2s, background 0.2s, box-shadow 0.2s, text-shadow 0.2s, transform 0.2s ease;
         }
 
         .nav-link.active,
         .nav-link:hover {
           color: #13BDF2;
+          text-shadow: 0 0 12px rgba(19, 189, 242, 0.7);
+          box-shadow: 0 0 16px rgba(19, 189, 242, 0.18);
+          background: rgba(19, 189, 242, 0.07);
+        }
+
+        .nav-link:hover {
+          transform: scale(1.08);
+          box-shadow: 0 0 20px rgba(19, 189, 242, 0.38);
+        }
+
+        .nav-link.active::after {
+          content: "";
+          position: absolute;
+          right: 0.25rem;
+          bottom: 1px;
+          left: 0.25rem;
+          height: 2px;
+          border-radius: 999px;
+          background: #13BDF2;
+          box-shadow: 0 0 10px rgba(19, 189, 242, 0.8);
+        }
+
+        .nav-link:focus-visible {
+          outline: 2px solid #13BDF2;
+          outline-offset: 3px;
         }
 
         /* ================= ACTIONS ================= */
@@ -237,9 +306,15 @@ export default function Navbar() {
           transform: translateY(-2px);
         }
 
-        .download-btn svg {
+        .desktop-cv.scrolled {
+          display: none;
+        }
+
+        .download-btn .download-icon {
+          display: block;
           width: 15px;
           height: 15px;
+          flex: 0 0 15px;
         }
 
         .mobile-cv,
@@ -313,6 +388,17 @@ export default function Navbar() {
             background: rgba(19, 189, 242, 0.1);
             color: #13BDF2;
           }
+
+          .nav-link:hover {
+            transform: scale(1.025);
+          }
+
+          .nav-link.active::after {
+            right: auto;
+            bottom: 5px;
+            left: 14px;
+            width: 28px;
+            }
 
           /* CV Buttons */
 

@@ -95,7 +95,6 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
 
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             className="text-center"
@@ -127,7 +126,6 @@ export default function ContactPage() {
 
             {/* Left Information */}
             <motion.div
-              initial={{ opacity: 0, x: -35 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -239,7 +237,6 @@ export default function ContactPage() {
 
             {/* Right Form */}
             <motion.div
-              initial={{ opacity: 0, x: 35 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
