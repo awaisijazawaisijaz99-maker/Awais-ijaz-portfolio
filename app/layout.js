@@ -1,6 +1,7 @@
 
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import Script from "next/script";
 
 export const metadata = {
   title: "Awais Ijaz | Frontend Developer",
@@ -11,6 +12,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body suppressHydrationWarning>
+        <Script id="reset-scroll-on-refresh" strategy="beforeInteractive">
+          {`(() => {
+            const navigation = performance.getEntriesByType("navigation")[0];
+            if (navigation?.type === "reload") {
+              history.scrollRestoration = "manual";
+              window.addEventListener("pageshow", () => window.scrollTo(0, 0), { once: true });
+            }
+          })();`}
+        </Script>
         <style>{`
           .hero-nav{position:fixed;z-index:1000;inset:0 0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1.25rem,7vw,7.5rem);box-sizing:border-box;background:#03141f;border-bottom:1px solid rgba(148,163,184,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
           .hero-nav .nav-logo{flex-shrink:0;color:#fff;font-size:1.6rem;font-weight:800}.hero-nav .nav-logo h1{margin:0;font:inherit}
