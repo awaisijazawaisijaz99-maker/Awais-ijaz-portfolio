@@ -117,8 +117,8 @@ export default function AboutPage() {
                                             </motion.button>
                                         </Link>
                                         <motion.a
-                                            href="/Awais-ijaz-ca.pdf"
-                                            download="Awais-Ijaz-CV.pdf"
+                                            href="/Awais_Ijaz_CV.pdf"
+                                            download="Awais_Ijaz_CV.pdf"
                                             whileHover={{ scale: 1.08, y: -2 }}
                                             whileTap={{ scale: 0.96 }}
                                             className="px-8 py-3 border border-[#13BDF2]/70 bg-[#0A3040] text-[#13BDF2] rounded-xl font-semibold hover:bg-[#13BDF2] hover:border-[#13BDF2] hover:text-[#05070B] hover:shadow-[0_0_28px_rgba(19,189,242,0.75)] transition-all duration-300 cursor-pointer"

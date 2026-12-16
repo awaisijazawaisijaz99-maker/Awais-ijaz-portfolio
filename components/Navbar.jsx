@@ -75,8 +75,8 @@ export default function Navbar() {
 
           {/* Mobile CV Button */}
           <a
-            href="/Awais-ijaz-ca.pdf"
-            download="Awais-ijaz-ca.pdf"
+            href="/Awais_Ijaz_CV.pdf"
+            download="Awais_Ijaz_CV.pdf"
             className="download-btn mobile-cv"
             onClick={closeMenu}
           >
@@ -110,8 +110,8 @@ export default function Navbar() {
 
           {/* Desktop CV Button */}
           <a
-            href="/Awais-ijaz-ca.pdf"
-            download="Awais-ijaz-ca.pdf"
+            href="/Awais_Ijaz_CV.pdf"
+            download="Awais_Ijaz_CV.pdf"
             className={`download-btn desktop-cv ${scrolled ? "scrolled" : ""}`}
           >
             Download CV

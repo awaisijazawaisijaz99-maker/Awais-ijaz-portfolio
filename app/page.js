@@ -219,7 +219,7 @@ function WhyHireMe() {
             <a href="/contact" className="why-btn why-btn-primary">
               Hire Me
             </a>
-            <a href="/Awais-ijaz-ca.pdf" download="Awais-ijaz-ca.pdf" className="why-btn why-btn-outline">
+            <a href="/Awais_Ijaz_CV.pdf" download="Awais_Ijaz_CV.pdf" className="why-btn why-btn-outline">
               Download CV
             </a>
           </div>
